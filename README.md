@@ -40,3 +40,75 @@ The .gitignore file lists the files that will not be included in this repo. Thes
   * messages_core.dat, which contains common messages and is useful for translation projects.
 * A few files in the main project folder (two of the Game.xxx files, the RGSS dll file and errorlog.txt).
 * Temporary files.
+
+
+# Your requirements when starting from a remote PC
+
+### 1. Download Steam 
+A. Go to [Steam website](https://store.steampowered.com/about/) and download the client.
+B. Download RPG Maker XP
+
+### 2. Download VS Code
+A. Download from [VS Code](https://code.visualstudio.com/download) website.
+
+### 3. Download Git
+A. Download from [Git](https://git-scm.com/install/windows) website.
+
+### 4. Download Tabby
+A. Download from x64 exe from [Tabby repo](https://github.com/Eugeny/tabby/releases/tag/v1.0.230).
+
+B. Install all the `Customizations\*.ttf` to install fonts.
+
+C. To customize Tabby to your preferences, paste the `Customizations\config.yaml` file to `%APPDATA%\tabby`.
+
+D. To customize Clink to your preferences, paste the `Customizations\.inputrc` file to `%LOCALAPPDATA%\clink`. If that does not contain clink, you can find the right state location using `clink info`.
+
+E. You might also further want the following settings for Clink if it isn't already set.
+```
+clink set autosuggest.strategy completion
+clink set autosuggest.enable true
+clink set autosuggest.hint false
+```
+This needs to be set every new time you run Tabby
+
+F. Just FYI, you'd have to close and re-open Tabby for these changes to be reflected.
+
+### 4. Download GIMP
+A. Download and install [GIMP](https://www.gimp.org/downloads/).
+
+### 5. Install and the MCP Server
+A. Install [NodeJS](https://nodejs.org/en/download)
+
+B. Install [Codex Desktop](https://openai.com/codex/)
+
+C. Install RPGMakerXP Pokemon Essentials MCP Server using the following command
+```
+npm install -g rpgmaker-pkmn-essentials-mcp
+npm list -g --depth=0
+```
+
+D. Edit Codex's config file `notepad "%USERPROFILE%\.codex\config.toml"` by appending the following to it
+```
+[mcp_servers.pokemon_essentials]
+command = "cmd.exe"
+args = ["/d", "/c", "npx.cmd", "-y", "rpgmaker-pkmn-essentials-mcp@2.0.0"]
+startup_timeout_sec = 120
+tool_timeout_sec = 180
+enabled = true
+
+[mcp_servers.pokemon_essentials.env]
+RPGMAKER_PROJECT_PATH = "C:/Users/PC/Downloads/pokemon_tensor"
+```
+
+E. Run the MCP server
+```
+npx -y rpgmaker-pkmn-essentials-mcp
+```
+You can now open a new Codex Work window from the desktop app. Test if the MCP server is accessible using the following prompt
+```
+Use the pokemon_essentials MCP server to list all existing maps in my Pokémon Tensor project. Identify the classroom maps and report their names, IDs, dimensions and tilesets. Do not modify anything.
+```
+
+
+### 6. Sources for Graphics
+A. [Tilesets](https://docs.google.com/document/d/1oljKeOK1LBnkr3RYBmH1o4wSRY9gALgyDbHpqQSu0vU/edit?pli=1&tab=t.0)
