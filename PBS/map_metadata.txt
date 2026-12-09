@@ -463,3 +463,9 @@ Name = Rock Cave 1F
 #-------------------------------
 [082]   # Brock Cave
 Name = Brock Cave
+#-------------------------------
+[083]   # Blain's Powerplant
+Name = Blain's Powerplant
+#-------------------------------
+[084]   # Misty's island
+Name = Misty's island
